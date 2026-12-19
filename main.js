@@ -26,9 +26,10 @@ for(const [id,title,path] of photos){
  $('ref').add(new Option(title,value));
  button.onclick=()=>{
    $('ref').value=value;
-   updateThumb();
-   location.hash='agenda';
-   $('ref').focus({preventScroll:true});
+   document.getElementById('ref').dispatchEvent(new Event('change'));
+   if(location.hash!=='#agenda') history.pushState(null,'','#agenda');
+   document.getElementById('agenda').scrollIntoView({block:'start'});
+   document.getElementById('pick-look').focus({preventScroll:true});
  };
  $('looks').append(button);
 }
@@ -72,4 +73,6 @@ topics.forEach(topic=>topic.onclick=()=>{
  $('courseLink').href='https://wa.me/5519971208264?text='+encodeURIComponent(msg);
  document.getElementById('courseLink').textContent=interests.length?'Enviar interesses pelo WhatsApp':'Consultar datas do curso';
 });
+
+
 
