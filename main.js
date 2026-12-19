@@ -26,6 +26,7 @@ for(const [id,title,path] of photos){
  $('ref').add(new Option(title,value));
  button.onclick=()=>{
    $('ref').value=value;
+   updateThumb();
    location.hash='agenda';
    $('ref').focus({preventScroll:true});
  };
@@ -54,3 +55,21 @@ cover.addEventListener('touchend', e => {
   if (Math.abs(dx) > Math.max(45, Math.abs(dy)*1.5)) slide(dx < 0 ? 1 : -1);
   start = null;
 }, {passive:true});
+
+function updateThumb(){
+ const selected=photos[$('ref').selectedIndex-1];
+ $('thumb').hidden=!selected;
+ if(selected) $('thumb').src=selected[0]+'.jpg';
+}
+$('ref').addEventListener('change',updateThumb);
+window.addEventListener('pageshow',updateThumb);
+const topics=[...document.querySelectorAll('.topics button')];
+topics.forEach(topic=>topic.onclick=()=>{
+ const active=topic.getAttribute('aria-pressed')==='true';
+ topic.setAttribute('aria-pressed',String(!active));
+ const interests=topics.filter(t=>t.getAttribute('aria-pressed')==='true').map(t=>t.textContent.toLowerCase());
+ const msg='Oi, Alice! Quais são as próximas datas e o valor do curso Power Makeup?'+(interests.length?' Tenho interesse em: '+interests.join(', ')+'.':'');
+ $('courseLink').href='https://wa.me/5519971208264?text='+encodeURIComponent(msg);
+ document.getElementById('courseLink').textContent=interests.length?'Enviar interesses pelo WhatsApp':'Consultar datas do curso';
+});
+

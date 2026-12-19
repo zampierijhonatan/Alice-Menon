@@ -31,7 +31,7 @@ h2{font-size:clamp(43px,5vw,98px);line-height:1.14;margin:23px 0}
 #looks img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:16px;transition:filter .3s}
 #looks button{text-align:left;font:italic 24px 'Bodoni Moda'}
 #looks button:hover img{filter:brightness(.88)}
-#looks button:after{content:'↗';float:right;font:20px Manrope}
+
 #alice,#agenda{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:8vw}
 #alice{background:#eee2d6}
 #alice img{width:min(100%,330px);justify-self:center;border-radius:50% 50% 0 0}
@@ -83,3 +83,59 @@ aside{text-align:center;padding:75px 6%;border-bottom:1px solid var(--line)} h1 
  .intro small,.controls small{font-size:9px}
 }
 @media(max-width:850px){h1 i{display:inline}h2{font-size:clamp(31px,9.5vw,56px)}#looks{grid-template-columns:repeat(2,minmax(0,1fr))}#agenda>*,#looks button,form,label{min-width:0}.cover{height:clamp(225px,calc(100svh - 322px),119vw)}}
+
+.cta{border-radius:99px;font-weight:600;padding:16px 25px}
+.controls button{display:grid;place-items:center}
+.controls button:before{content:"";width:10px;height:10px;border-top:1.5px solid;border-right:1.5px solid;transform:translateX(-2px) rotate(45deg)}
+#prev:before{transform:translateX(2px) rotate(225deg)}
+#alice img{border-radius:12px;width:100%;max-width:430px}
+#alice p{margin:15px 0}
+#alice a,#agenda a{display:inline-block;padding:8px 0 4px;color:var(--rust)}
+#curso{background:linear-gradient(120deg,#321e1b,#512d24);color:#fff6ea;padding:80px 7%;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;text-align:left;gap:5vw}
+#curso small,#curso i{color:#efbda2}
+#curso p{color:#f3dfd3;margin:16px 0}
+#curso .prompt{margin:24px 0 10px;font-weight:600}
+.palette{display:flex;justify-content:center;transform:rotate(-18deg)}
+.palette span{width:8vw;height:8vw;border-radius:100px;margin-left:-1.6vw;background:radial-gradient(ellipse at 30% 20%,#fff5,transparent 55%),var(--tone,#deae93);box-shadow:-8px 4px 25px #230e0d33,inset 1px 1px 2px #fffa}
+.palette span:nth-child(2){--tone:#c07865}
+.palette span:nth-child(3){--tone:#994238}
+.palette span:nth-child(4){--tone:#753e32}
+.palette span:nth-child(5){--tone:#442521}
+.topics,.choices{display:flex;gap:7px;flex-wrap:wrap}
+.topics button,.choices span{display:block;border:1px solid #ffffff60;border-radius:30px;padding:11px 14px;font-size:13px;cursor:pointer}
+.topics button[aria-pressed=true],#curso .cta{background:#fff2df;color:#442521}
+#curso .cta{margin-top:25px}
+#request{padding:clamp(20px,3vw,42px);background:#fffdf9;border:1px solid #e1d5c7;border-radius:24px;gap:20px 10px;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;box-shadow:0 15px 40px #5c352409}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,#request label{font-size:13px;font-weight:600}
+legend{margin-bottom:10px;padding:0}
+.choices span{border-color:#ddcabe;font-weight:400}
+.choices input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.choices input:checked+span{background:var(--ink);border-color:var(--ink);color:white}
+.choices input:focus-visible+span{outline:2px solid var(--rust);outline-offset:2px}
+#request select,#request input[type=date]{height:50px;min-width:0;max-width:100%;margin-top:7px;padding:0 10px;border:1px solid #dfd2c6;background:#faf6ef;border-radius:12px;appearance:none;-webkit-appearance:none;font:16px Manrope;color:var(--ink)}
+#request select{padding-right:26px;background:#faf6ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23755042' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center}
+.reference{display:flex;gap:10px;align-items:end}
+#thumb{width:44px;height:50px;border-radius:10px;object-fit:cover}
+.note{font-size:12px;text-align:center;line-height:1.6;color:#765c50;margin-top:-8px}
+@media(max-width:850px){
+ .intro .cta{padding:15px 20px}
+ #alice{padding:0;gap:0}
+ #alice img{max-width:none;border-radius:0;aspect-ratio:1.12;object-fit:cover;object-position:50% 34%}
+ #alice>div{padding:28px 7% 44px}
+ #alice h2,#curso h2,#agenda h2{font-size:clamp(37px,11vw,62px);margin:15px 0}
+ #curso{display:flex;flex-direction:column;align-items:start;padding:42px 7%;gap:25px}
+ .palette{transform:none;margin-left:6px}
+ .palette span{width:42px;height:42px;margin-left:-6px}
+ #curso h2{font-size:clamp(34px,10.8vw,58px)}
+ #curso .cta{width:100%;text-align:center}
+ #agenda{padding:48px 4%;gap:24px}
+ #agenda>div{padding:0 3%}
+ #agenda p{margin:12px 0 2px}
+ #request{padding:20px 15px}
+ #request .cta{padding:16px 8px}
+ .choices span,.topics button{padding:11px 12px}
+}
+@media(max-width:389px){#request>label{grid-column:1/-1}}
+@media(min-width:851px) and (max-width:1150px){#request>label{grid-column:1/-1}}
+
