@@ -7,12 +7,21 @@
    const b=document.createElement('button');
    b.type='button';b.textContent=text;b.onclick=action;return b;
  };
- popup.onclick=e=>{
-   const r=popup.getBoundingClientRect();
-   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) {
-     if(e.detail) popup.close();
-   }
- };
+ popup.id='menu-agenda';
+ function dismiss(restore=true){
+   if(!popup.open)return;
+   anchor.setAttribute('aria-expanded','false');
+   popup.close();
+   if(restore)anchor.focus({preventScroll:true});
+ }
+ function outside(e){
+   if(popup.open && !popup.contains(e.target) && !anchor.contains(e.target))dismiss(false);
+ }
+ document.addEventListener('pointerdown',outside,true);
+ document.addEventListener('focusin',outside);
+ document.addEventListener('keydown',e=>{
+   if(popup.open && e.key==='Escape'){e.preventDefault();dismiss()}
+ });
  const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const format=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
  let anchor;
@@ -22,7 +31,15 @@
    popup.style.left=fit(r.left,innerWidth-popup.offsetWidth)+'px';
    popup.style.top=fit(r.bottom+h+14<=innerHeight?r.bottom+6:r.top-h-6,innerHeight-h)+'px';
  }
- window.addEventListener('resize',()=>{if(popup.open)place()});
+ function reposition(){
+   if(!popup.open)return;
+   const r=anchor.getBoundingClientRect();
+   if(r.bottom<0||r.top>innerHeight)dismiss(false);
+   else place();
+ }
+ window.addEventListener('resize',reposition);
+ window.addEventListener('scroll',reposition,{passive:true});
+ window.visualViewport?.addEventListener('resize',reposition);
  function calendar(field,choose){
    let cursor=new Date((field.value||field.min)+'T12:00:00');
    const min=new Date(field.min+'T12:00:00');
@@ -68,7 +85,7 @@
          e.preventDefault();move(e.key==='PageUp'?-1:1);
        }
      };
-     popup.replaceChildren(row,grid,button('Fechar',()=>popup.close()));
+     popup.replaceChildren(row,grid,button('Fechar',()=>dismiss()));
      place();active.focus({preventScroll:true});
    }
    render();
@@ -81,6 +98,8 @@
    const trigger=button('',open);
    trigger.id='pick-'+field.name;trigger.className='pick'+(date?' date':'');
    trigger.setAttribute('aria-haspopup','dialog');
+   trigger.setAttribute('aria-controls',popup.id);
+   trigger.setAttribute('aria-expanded','false');
    field.after(trigger);field.hidden=true;
    function sync(){
      trigger.textContent=date?(field.value?field.value.split('-').reverse().join('/'):'dd/mm/aaaa'):field.selectedOptions[0].text;
@@ -93,15 +112,20 @@
      trigger.textContent='Escolha a data';trigger.focus();open();
    });
    function open(){
-     if(popup.open)return;
+     if(popup.open){
+       const same=anchor===trigger;
+       dismiss(false);
+       if(same)return;
+     }
      anchor=trigger;
      const choose=value=>{
-       field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));popup.close();
+       field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));dismiss();
      };
      popup.replaceChildren();
      popup.setAttribute('aria-label',name);
      popup.style.width=(date?324:Math.max(188,trigger.offsetWidth))+'px';
-     popup.showModal();
+     popup.show();
+     trigger.setAttribute('aria-expanded','true');
      if(date){calendar(field,choose);return}
      const items=Array.from(field.options,o=>{
        const b=button(o.text,()=>choose(o.value));

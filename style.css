@@ -146,8 +146,8 @@ legend{margin-bottom:10px;padding:0}
 .pick.date:after{width:14px;height:14px;border:1.4px solid var(--rust);border-radius:3px;background:linear-gradient(transparent 3px,var(--rust) 3px 4px,transparent 4px);transform:none}
 .pick:hover,.pick[aria-invalid]{border-color:var(--rust)}
 .pick:focus-visible,.picker button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
-.picker{position:fixed;inset:auto;margin:0;box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:8px;border-radius:17px;color:var(--ink);background:#fffdf9;border:1px solid #dfd2c6;box-shadow:0 14px 38px #45211326;font:14px Manrope}
-.picker::backdrop{background:#38231e0a}
+.picker{position:fixed;z-index:100;inset:auto;margin:0;box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:8px;border-radius:17px;color:var(--ink);background:#fffdf9;border:1px solid #dfd2c6;box-shadow:0 8px 22px #4521131a;font:14px Manrope}
+
 .picker button{border-radius:10px;min-height:40px}
 .picker .option{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:11px 14px}
 .picker button:enabled:hover,.picker .option[aria-pressed=true]{color:var(--rust);background:#f4e7dc}
